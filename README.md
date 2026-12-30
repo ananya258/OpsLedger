@@ -20,7 +20,21 @@ Built as part of the AntBox AI Engineer Assignment.
 
 ## Live Demo
 
-Deployment URL: To be added after deployment.
+
+
+- Live Application: https://opsledger-p1nz.onrender.com
+- GitHub Repository: https://github.com/ananya258/OpsLedger
+
+The application is publicly accessible and does not
+require evaluators to provide an API key or install
+any dependencies.
+
+Hosted on Render's free tier. The first request after
+inactivity may take 50 seconds or more to load.
+
+The application uses synthetic operational data.
+Database records may reset when the cloud instance
+is restarted or redeployed.
 
 ## Key Features
 
