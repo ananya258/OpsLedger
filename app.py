@@ -1,4 +1,3 @@
-
 import sqlite3
 
 from pathlib import Path
@@ -167,22 +166,24 @@ st.sidebar.divider()
 chaos_enabled = st.sidebar.toggle(
     "Chaos Mode",
     value=agent.chaos.enabled,
-    help="Enable simulated service failures."
+    help="OFF: normal operations. ON: simulated failures for ORD1026 and ORD1027."
 )
 
 agent.set_chaos_mode(chaos_enabled)
 
 if chaos_enabled:
 
-    st.sidebar.warning("Chaos Mode active")
+    st.sidebar.warning("Simulation mode: service failures enabled")
+    st.sidebar.caption("ORD1026: temporary 503. ORD1027: refund timeout after cancellation.")
 
 else:
 
     st.sidebar.success("Normal operation")
+    st.sidebar.caption("Simulated failures are disabled. Policy checks and approval remain active.")
 
 st.sidebar.divider()
 
-st.sidebar.subheader("Demo Scenarios")
+
 
 preset_message = None
 
@@ -209,19 +210,12 @@ scenarios = {
     )
 }
 
-for label, question in scenarios.items():
-
-    if st.sidebar.button(
-        label,
-        use_container_width=True
-    ):
-
-        preset_message = question
-
-st.sidebar.caption(
-    "Enable Chaos Mode before testing "
-    "the 503 failure or refund timeout."
-)
+with st.sidebar.expander("Evaluator test scenarios", expanded=False):
+    st.caption("One-click scenarios for testing the assignment requirements.")
+    for label, question in scenarios.items():
+        if st.button(label, use_container_width=True):
+            preset_message = question
+    st.caption("Enable Chaos Mode before testing the 503 failure or refund timeout.")
 
 st.sidebar.divider()
 
@@ -295,8 +289,8 @@ except Exception:
 st.title("OpsLedger")
 
 st.caption(
-    "AI-powered operations, policy intelligence "
-    "and human-approved refund execution"
+    "Gemini-assisted intent and policy evidence selection | "
+    "Knowledge base retrieval | Human-approved actions"
 )
 
 total_refunded = refunds.loc[
@@ -362,7 +356,7 @@ with left:
                 )
 
                 st.caption(
-                    "Select a demo scenario "
+                    "Open evaluator test scenarios "
                     "or enter your own question."
                 )
 
@@ -442,9 +436,9 @@ with left:
 
 with right:
 
-    st.subheader("Live Database")
+    st.subheader("Synthetic Demo Database")
 
-    st.caption("Read-only operational records")
+    st.caption("Read-only view of shared fictional records. Updates after approved actions. No real customer data or payments.")
 
     tab1, tab2, tab3 = st.tabs(
         ["Orders", "Refunds", "Shipments"]
@@ -489,8 +483,8 @@ with right:
         )
 
     with st.expander(
-        "Execution Trace",
-        expanded=chaos_enabled
+        "Developer diagnostics — execution trace",
+        expanded=False
     ):
 
         if agent.chaos.events:

@@ -303,7 +303,8 @@ class OpsLedgerAgent:
 
             result = generate_answer(
                 message,
-                self.chunks
+                self.chunks,
+                use_llm=True
             )
 
             return self.reply(result["answer"])
